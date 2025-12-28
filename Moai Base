@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moai Real base</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman:wght@400;700&family=Cinzel:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Chữ đổi màu liên tục */
+    @keyframes colorChange {
+      0% { color: #ff0000; } 
+      25% { color: #00ff00; } 
+      50% { color: #0000ff; } 
+      75% { color: #ffff00; } 
+      100% { color: #ff00ff; } 
+    }
+    .color-changing-text { animation: colorChange 3s infinite linear; }
+
+    /* Nhị phân rơi */
+    @keyframes binaryFall {
+      0% { transform: translateY(-100%); opacity:0; }
+      10% { opacity:1; }
+      90% { opacity:1; }
+      100% { transform: translateY(100vh); opacity:0; }
+    }
+    .binary-digit {position:absolute; font-family:'Orbitron', monospace; font-weight:700; animation: binaryFall linear forwards; text-shadow:0 0 10px currentColor;}
+
+    /* Nút công nghệ */
+    .tech-button {
+      background: linear-gradient(135deg,#0ff,#08f);
+      color: #fff;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      padding: 1rem 2rem;
+      box-shadow: 0 0 15px #0ff, 0 0 30px #08f inset;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tech-button:hover {
+      background: linear-gradient(135deg,#08f,#0ff);
+      box-shadow: 0 0 25px #0ff, 0 0 40px #08f inset;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-100 overflow-hidden">
+
+<!-- Landing Page -->
+<div id="landingPage" class="min-h-screen flex flex-col items-center justify-center relative">
+  <div class="text-center z-10">
+    <h1 class="text-8xl md:text-9xl font-bold text-black mb-8 tracking-tighter" style="font-family: 'Cinzel', serif;"> TheMaster </h1>
+    <div class="mb-12">
+      <p class="text-2xl md:text-3xl mb-2 color-changing-text" style="font-family: 'Times New Roman', serif;">-Moai Base-</p>
+      <p class="text-xl md:text-2xl color-changing-text" style="font-family: 'Times New Roman', serif;">Welcome to Our Base 🗿</p>
+    </div>
+    <button id="homeButton" class="button-hover bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-12 rounded-lg text-xl md:text-2xl mb-16 shadow-lg"> Home </button>
+    <div class="mt-8">
+      <p class="text-lg md:text-xl text-gray-700 italic" style="font-family: 'Cinzel', serif;"> TM present </p>
+    </div>
+  </div>
+</div>
+
+<!-- Binary Page -->
+<div id="binaryPage" class="min-h-screen hidden relative overflow-hidden bg-black">
+  <div id="binaryContainer" class="absolute inset-0"></div>
+  <div class="relative z-10 min-h-screen flex flex-col items-center justify-center">
+    <h2 class="text-6xl font-bold text-green-400 mb-8" style="font-family:'Orbitron', monospace;">TheMaster</h2>
+    <p class="text-2xl text-green-300 mb-8" style="font-family:'Orbitron', monospace;">Moai</p>
+    <div class="flex gap-8">
+      <button class="hubButton button-hover tech-button text-xl">Hub</button>
+      <button class="chatButton button-hover tech-button text-xl">Chat</button>
+      <button class="newsButton button-hover tech-button text-xl">News</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages = { landing:"landingPage", binary:"binaryPage" };
+let activePage = "landing";
+const homeButton = document.getElementById("homeButton");
+const hubButtons = document.querySelectorAll(".hubButton, .chatButton, .newsButton");
+const binaryContainer = document.getElementById("binaryContainer");
+let binaryInterval;
+
+// Chuyển trang
+function switchPage(page){
+  Object.values(pages).forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById(pages[page]).classList.remove("hidden");
+  activePage = page;
+
+  if(page === "binary") startBinaryMatrix();
+  else stopBinaryMatrix();
+}
+
+// Binary Matrix
+function startBinaryMatrix(){
+  stopBinaryMatrix();
+  binaryContainer.innerHTML = "";
+  binaryInterval = setInterval(createBinaryDigit, 100);
+}
+function stopBinaryMatrix(){
+  if(binaryInterval) clearInterval(binaryInterval);
+}
+
+function createBinaryDigit(){
+  const digit = document.createElement("div");
+  const val = Math.random() > 0.5 ? "0":"1";
+  digit.className = "binary-digit";
+  digit.textContent = val;
+  digit.style.left = Math.random()*100+"%";
+  digit.style.fontSize = (Math.random()*24+16)+"px";
+  digit.style.color = Math.random()>0.7 ? "#22c55e":"#166534";
+  digit.style.animationDuration = (Math.random()*3+2)+"s";
+  binaryContainer.appendChild(digit);
+  setTimeout(()=>{ if(digit.parentNode) digit.parentNode.removeChild(digit); }, parseFloat(digit.style.animationDuration)*1000);
+}
+
+// Event listeners
+homeButton.addEventListener("click", e=>{ e.preventDefault(); switchPage("binary"); });
+
+// Hub/Chat/News => mở YouTube Rick Roll
+hubButtons.forEach(btn => btn.addEventListener("click", e=>{
+  e.preventDefault();
+  window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&autoplay=1";
+}));
+</script>
+</body>
+</html>
